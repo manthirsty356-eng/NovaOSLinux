@@ -1,0 +1,2 @@
+source "$BR2_EXTERNAL_NOVAOS_PATH/package/novash/Config.in"
+source "$BR2_EXTERNAL_NOVAOS_PATH/package/novadesk/Config.in"

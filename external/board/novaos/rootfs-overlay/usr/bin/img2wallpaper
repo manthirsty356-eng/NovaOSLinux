@@ -1,0 +1,26 @@
+#!/bin/sh
+# img2wallpaper SRC [DEST]
+#
+# Converts almost any downloaded image (jpg, png, gif, ...) into the
+# plain 24bpp BMP that novadesk's built-in loader understands, using
+# netpbm (anytopnm autodetects the input format; pnmtobmp writes it
+# back out as BMP). novadesk's file manager calls this itself when
+# you pick a non-BMP image and choose "Set Wallpaper", so you
+# normally don't need to run this by hand - it's here so you also
+# can, e.g. from the novash console.
+set -e
+
+SRC="$1"
+DEST="${2:-${SRC%.*}.bmp}"
+
+if [ -z "$SRC" ]; then
+	echo "usage: img2wallpaper SRC [DEST.bmp]" >&2
+	exit 1
+fi
+if [ ! -f "$SRC" ]; then
+	echo "img2wallpaper: no such file: $SRC" >&2
+	exit 1
+fi
+
+anytopnm "$SRC" 2>/dev/null | pnmtobmp > "$DEST"
+echo "$DEST"

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_NOVASH
+	bool "novash (NOVA OS shell)"
+	default y
+	help
+	  The NOVA OS Linux Edition custom shell / console UI.
+	  Provides the boot banner, the "status" evidence-based
+	  subsystem checker, "netcheck" HTTPS test and the
+	  high-accuracy "calc" calculator carried over from the
+	  original NOVA OS spec.

@@ -1,0 +1,13 @@
+# NOVA OS Linux Edition - /etc/inittab
+# tty1: graphical desktop (novadesk). tty2: the novash console (the
+# desktop's "Terminal" icon switches here with VT_ACTIVATE). tty3: a
+# plain login shell kept as a debug fallback.
+
+::sysinit:/etc/init.d/rcS
+::shutdown:/etc/init.d/rcK
+
+tty1::respawn:/sbin/novadesk
+tty2::respawn:/sbin/novash
+tty3::respawn:/sbin/getty -L tty3 0 vt100
+
+::ctrlaltdel:/sbin/reboot

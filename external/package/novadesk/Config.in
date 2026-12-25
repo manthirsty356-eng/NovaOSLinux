@@ -1,0 +1,8 @@
+config BR2_PACKAGE_NOVADESK
+	bool "novadesk (NOVA OS framebuffer desktop)"
+	default y
+	help
+	  The NOVA OS Linux Edition graphical desktop. Draws straight
+	  to /dev/fb0 (vesafb/simplefb) - no X11/Wayland required.
+	  Three icons: Terminal (switches to the novash console on
+	  tty2), About, and Power Off.
