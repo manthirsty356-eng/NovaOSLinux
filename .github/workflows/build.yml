@@ -28,7 +28,7 @@ jobs:
             genimage xorriso grub-pc-bin grub-efi-amd64-bin mtools
 
       - name: Clone Buildroot
-        run: git clone --depth 1 https://git.buildroot.net/buildroot
+        run: git clone --depth 1 https://git.buildroot.net/buildroot.git
 
       - name: Configure NOVA OS Linux Edition
         working-directory: buildroot
