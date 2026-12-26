@@ -34,6 +34,10 @@ jobs:
         working-directory: buildroot
         run: make BR2_EXTERNAL=${{ github.workspace }}/external novaos_x86_defconfig
 
+      - name: Resolve any legacy Buildroot config options
+        working-directory: buildroot
+        run: yes "" | make oldconfig
+
       - name: Build (kernel + toolchain + rootfs + ISO)
         working-directory: buildroot
         run: make
